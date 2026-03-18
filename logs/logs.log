@@ -1,0 +1,580 @@
+2026-03-18 15:47:34,115 - INFO - ==================================STARTING EXTRACT DATA=======================================
+2026-03-18 15:47:34,754 - INFO - EXTRACT 'aircrafts' - SUCCESS.
+2026-03-18 15:47:34,788 - INFO - EXTRACT 'airlines' - SUCCESS.
+2026-03-18 15:47:34,805 - INFO - EXTRACT 'airports' - SUCCESS.
+2026-03-18 15:47:34,856 - INFO - EXTRACT 'customers' - SUCCESS.
+2026-03-18 15:47:35,150 - INFO - EXTRACT 'flight_bookings' - SUCCESS.
+2026-03-18 15:47:35,212 - INFO - EXTRACT 'hotel' - SUCCESS.
+2026-03-18 15:47:35,231 - INFO - EXTRACT 'hotel_bookings' - SUCCESS.
+2026-03-18 15:47:35,232 - INFO - Extract All Tables From Sources - SUCCESS
+2026-03-18 15:47:35,268 - INFO - ==================================ENDING EXTRACT DATA=======================================
+2026-03-18 15:47:35,269 - INFO - [pid 4405] Worker Worker(salt=6599125411, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4405) done      Extract()
+2026-03-18 15:47:35,272 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 15:47:35,273 - INFO - Informed scheduler that task   Extract__99914b932b   has status   DONE
+2026-03-18 15:47:35,274 - DEBUG - Asking scheduler for work...
+2026-03-18 15:47:35,275 - DEBUG - Pending tasks: 2
+2026-03-18 15:47:35,276 - INFO - [pid 4405] Worker Worker(salt=6599125411, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4405) running   Load()
+2026-03-18 15:47:35,318 - INFO - Read Load Query - SUCCESS
+2026-03-18 15:47:35,451 - INFO - Read Extracted Data - SUCCESS
+2026-03-18 15:47:35,453 - INFO - Connect to DWH - SUCCESS
+2026-03-18 15:47:35,527 - INFO - Truncate public Schema in DWH - SUCCESS
+2026-03-18 15:47:35,528 - INFO - ==================================STARTING LOAD DATA=======================================
+2026-03-18 15:47:35,559 - INFO - LOAD 'pactravel.aircrafts' - SUCCESS
+2026-03-18 15:47:35,560 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:35,629 - INFO - LOAD 'pactravel.airlines' - SUCCESS
+2026-03-18 15:47:35,630 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:35,647 - INFO - LOAD 'pactravel.airports' - SUCCESS
+2026-03-18 15:47:35,648 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:35,723 - INFO - LOAD 'pactravel.customers' - SUCCESS
+2026-03-18 15:47:35,723 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:36,551 - INFO - LOAD 'pactravel.flight_bookings' - SUCCESS
+2026-03-18 15:47:36,552 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:36,667 - INFO - LOAD 'pactravel.hotel' - SUCCESS
+2026-03-18 15:47:36,668 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:36,695 - INFO - LOAD 'pactravel.hotel_bookings' - SUCCESS
+2026-03-18 15:47:36,696 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 15:47:36,709 - INFO - ==================================ENDING LOAD DATA=======================================
+2026-03-18 15:47:36,711 - INFO - [pid 4405] Worker Worker(salt=6599125411, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4405) done      Load()
+2026-03-18 15:47:36,712 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 15:47:36,714 - INFO - Informed scheduler that task   Load__99914b932b   has status   DONE
+2026-03-18 15:47:36,715 - DEBUG - Asking scheduler for work...
+2026-03-18 15:47:36,716 - DEBUG - Pending tasks: 1
+2026-03-18 15:47:36,716 - INFO - [pid 4405] Worker Worker(salt=6599125411, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4405) running   Transform()
+2026-03-18 15:47:36,731 - INFO - ===== STARTING TRANSFORM DATA =====
+
+===== DBT STDOUT =====
+[0m08:48:23  Running with dbt=1.11.7
+[0m08:48:28  Registered adapter: postgres=1.10.0
+[0m08:49:13  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.transform.example
+[0m08:49:15  Found 15 models, 1 seed, 7 sources, 709 macros
+[0m08:49:15  
+[0m08:49:15  Concurrency: 1 threads (target='dev')
+[0m08:49:15  
+[0m08:49:25  1 of 16 START sql view model final.stg_aircrafts ............................... [RUN]
+[0m08:49:26  1 of 16 OK created sql view model final.stg_aircrafts .......................... [[32mCREATE VIEW[0m in 0.36s]
+[0m08:49:26  2 of 16 START sql view model final.stg_airlines ................................ [RUN]
+[0m08:49:26  2 of 16 OK created sql view model final.stg_airlines ........................... [[32mCREATE VIEW[0m in 0.28s]
+[0m08:49:26  3 of 16 START sql view model final.stg_airports ................................ [RUN]
+[0m08:49:26  3 of 16 OK created sql view model final.stg_airports ........................... [[32mCREATE VIEW[0m in 0.19s]
+[0m08:49:26  4 of 16 START sql view model final.stg_customers ............................... [RUN]
+[0m08:49:27  4 of 16 OK created sql view model final.stg_customers .......................... [[32mCREATE VIEW[0m in 0.19s]
+[0m08:49:27  5 of 16 START sql view model final.stg_flight_bookings ......................... [RUN]
+[0m08:49:27  5 of 16 OK created sql view model final.stg_flight_bookings .................... [[32mCREATE VIEW[0m in 0.18s]
+[0m08:49:27  6 of 16 START sql view model final.stg_hotel ................................... [RUN]
+[0m08:49:27  6 of 16 OK created sql view model final.stg_hotel .............................. [[32mCREATE VIEW[0m in 0.18s]
+[0m08:49:27  7 of 16 START sql view model final.stg_hotel_bookings .......................... [RUN]
+[0m08:49:27  7 of 16 OK created sql view model final.stg_hotel_bookings ..................... [[32mCREATE VIEW[0m in 0.19s]
+[0m08:49:27  8 of 16 START seed file final.dim_date ......................................... [RUN]
+[0m08:53:33  8 of 16 OK loaded seed file final.dim_date ..................................... [[32mINSERT 29220[0m in 245.62s]
+[0m08:53:33  9 of 16 START sql view model final.dim_aircrafts ............................... [RUN]
+[0m08:53:33  9 of 16 OK created sql view model final.dim_aircrafts .......................... [[32mCREATE VIEW[0m in 0.19s]
+[0m08:53:33  10 of 16 START sql view model final.dim_airlines ............................... [RUN]
+[0m08:53:33  10 of 16 OK created sql view model final.dim_airlines .......................... [[32mCREATE VIEW[0m in 0.18s]
+[0m08:53:33  11 of 16 START sql view model final.dim_airport ................................ [RUN]
+[0m08:53:33  11 of 16 OK created sql view model final.dim_airport ........................... [[32mCREATE VIEW[0m in 0.17s]
+[0m08:53:33  12 of 16 START sql view model final.dim_customers .............................. [RUN]
+[0m08:53:34  12 of 16 OK created sql view model final.dim_customers ......................... [[32mCREATE VIEW[0m in 0.17s]
+[0m08:53:34  13 of 16 START sql view model final.dim_hotels ................................. [RUN]
+[0m08:53:34  13 of 16 OK created sql view model final.dim_hotels ............................ [[32mCREATE VIEW[0m in 0.16s]
+[0m08:53:34  14 of 16 START sql incremental model final.fact_flight_booking ................. [RUN]
+[0m08:53:35  14 of 16 OK created sql incremental model final.fact_flight_booking ............ [[32mINSERT 0 65520[0m in 1.53s]
+[0m08:53:35  15 of 16 START sql view model final.fact_hotel_booking ......................... [RUN]
+[0m08:53:35  15 of 16 OK created sql view model final.fact_hotel_booking .................... [[32mCREATE VIEW[0m in 0.17s]
+[0m08:53:35  16 of 16 START sql view model final.fact_daily_order ........................... [RUN]
+[0m08:53:36  16 of 16 OK created sql view model final.fact_daily_order ...................... [[32mCREATE VIEW[0m in 0.17s]
+[0m08:53:36  
+[0m08:53:36  Finished running 1 incremental model, 1 seed, 14 view models in 0 hours 4 minutes and 20.77 seconds (260.77s).
+[0m08:53:36  
+[0m08:53:36  [32mCompleted successfully[0m
+[0m08:53:36  
+[0m08:53:36  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=16
+
+===== DBT STDERR =====
+2026-03-18 15:53:39,335 - INFO - ===== TRANSFORM SUCCESS =====
+2026-03-18 15:53:39,337 - INFO - ===== ENDING TRANSFORM DATA =====
+2026-03-18 15:53:39,338 - INFO - [pid 4405] Worker Worker(salt=6599125411, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4405) done      Transform()
+2026-03-18 15:53:39,339 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 15:53:39,341 - INFO - Informed scheduler that task   Transform__99914b932b   has status   DONE
+2026-03-18 15:53:39,342 - DEBUG - Asking scheduler for work...
+2026-03-18 15:53:39,343 - DEBUG - Done
+2026-03-18 15:53:39,344 - DEBUG - There are no more tasks to run at this time
+2026-03-18 15:53:39,345 - INFO - Worker Worker(salt=6599125411, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4405) was stopped. Shutting down Keep-Alive thread
+2026-03-18 15:53:39,348 - INFO - 
+===== Luigi Execution Summary =====
+
+Scheduled 3 tasks of which:
+* 3 ran successfully:
+    - 1 Extract()
+    - 1 Load()
+    - 1 Transform()
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+2026-03-18 16:06:59,422 - INFO - ==================================STARTING EXTRACT DATA=======================================
+2026-03-18 16:06:59,689 - INFO - EXTRACT 'aircrafts' - SUCCESS.
+2026-03-18 16:06:59,702 - INFO - EXTRACT 'airlines' - SUCCESS.
+2026-03-18 16:06:59,712 - INFO - EXTRACT 'airports' - SUCCESS.
+2026-03-18 16:06:59,733 - INFO - EXTRACT 'customers' - SUCCESS.
+2026-03-18 16:06:59,897 - INFO - EXTRACT 'flight_bookings' - SUCCESS.
+2026-03-18 16:06:59,922 - INFO - EXTRACT 'hotel' - SUCCESS.
+2026-03-18 16:06:59,930 - INFO - EXTRACT 'hotel_bookings' - SUCCESS.
+2026-03-18 16:06:59,931 - INFO - Extract All Tables From Sources - SUCCESS
+2026-03-18 16:06:59,942 - INFO - ==================================ENDING EXTRACT DATA=======================================
+2026-03-18 16:06:59,943 - INFO - [pid 4892] Worker Worker(salt=7078287259, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4892) done      Extract()
+2026-03-18 16:06:59,945 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:06:59,949 - INFO - Informed scheduler that task   Extract__99914b932b   has status   DONE
+2026-03-18 16:06:59,950 - DEBUG - Asking scheduler for work...
+2026-03-18 16:06:59,953 - DEBUG - Pending tasks: 2
+2026-03-18 16:06:59,954 - INFO - [pid 4892] Worker Worker(salt=7078287259, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4892) running   Load()
+2026-03-18 16:06:59,969 - INFO - Read Load Query - SUCCESS
+2026-03-18 16:07:00,037 - INFO - Read Extracted Data - SUCCESS
+2026-03-18 16:07:00,038 - INFO - Connect to DWH - SUCCESS
+2026-03-18 16:07:00,065 - INFO - Truncate public Schema in DWH - SUCCESS
+2026-03-18 16:07:00,065 - INFO - ==================================STARTING LOAD DATA=======================================
+2026-03-18 16:07:00,080 - INFO - LOAD 'pactravel.aircrafts' - SUCCESS
+2026-03-18 16:07:00,080 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,125 - INFO - LOAD 'pactravel.airlines' - SUCCESS
+2026-03-18 16:07:00,126 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,134 - INFO - LOAD 'pactravel.airports' - SUCCESS
+2026-03-18 16:07:00,134 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,165 - INFO - LOAD 'pactravel.customers' - SUCCESS
+2026-03-18 16:07:00,166 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,623 - INFO - LOAD 'pactravel.flight_bookings' - SUCCESS
+2026-03-18 16:07:00,623 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,659 - INFO - LOAD 'pactravel.hotel' - SUCCESS
+2026-03-18 16:07:00,660 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,670 - INFO - LOAD 'pactravel.hotel_bookings' - SUCCESS
+2026-03-18 16:07:00,670 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:07:00,676 - INFO - ==================================ENDING LOAD DATA=======================================
+2026-03-18 16:07:00,677 - INFO - [pid 4892] Worker Worker(salt=7078287259, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4892) done      Load()
+2026-03-18 16:07:00,677 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:07:00,680 - INFO - Informed scheduler that task   Load__99914b932b   has status   DONE
+2026-03-18 16:07:00,680 - DEBUG - Asking scheduler for work...
+2026-03-18 16:07:00,682 - DEBUG - Pending tasks: 1
+2026-03-18 16:07:00,683 - INFO - [pid 4892] Worker Worker(salt=7078287259, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4892) running   Transform()
+2026-03-18 16:07:00,687 - INFO - ===== STARTING TRANSFORM DATA =====
+
+===== DBT STDOUT =====
+[0m09:07:13  Running with dbt=1.11.7
+[0m09:07:14  Registered adapter: postgres=1.10.0
+[0m09:07:28  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.transform.example
+[0m09:07:28  Found 15 models, 1 seed, 7 sources, 709 macros
+[0m09:07:28  
+[0m09:07:28  Concurrency: 1 threads (target='dev')
+[0m09:07:28  
+[0m09:07:31  1 of 16 START sql view model final.stg_aircrafts ............................... [RUN]
+[0m09:07:31  1 of 16 OK created sql view model final.stg_aircrafts .......................... [[32mCREATE VIEW[0m in 0.12s]
+[0m09:07:31  2 of 16 START sql view model final.stg_airlines ................................ [RUN]
+[0m09:07:31  2 of 16 OK created sql view model final.stg_airlines ........................... [[32mCREATE VIEW[0m in 0.12s]
+[0m09:07:31  3 of 16 START sql view model final.stg_airports ................................ [RUN]
+[0m09:07:31  3 of 16 OK created sql view model final.stg_airports ........................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:07:31  4 of 16 START sql view model final.stg_customers ............................... [RUN]
+[0m09:07:31  4 of 16 OK created sql view model final.stg_customers .......................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:07:31  5 of 16 START sql view model final.stg_flight_bookings ......................... [RUN]
+[0m09:07:31  5 of 16 OK created sql view model final.stg_flight_bookings .................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:07:31  6 of 16 START sql view model final.stg_hotel ................................... [RUN]
+[0m09:07:32  6 of 16 OK created sql view model final.stg_hotel .............................. [[32mCREATE VIEW[0m in 0.06s]
+[0m09:07:32  7 of 16 START sql view model final.stg_hotel_bookings .......................... [RUN]
+[0m09:07:32  7 of 16 OK created sql view model final.stg_hotel_bookings ..................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:07:32  8 of 16 START seed file final.dim_date ......................................... [RUN]
+[0m09:08:53  8 of 16 OK loaded seed file final.dim_date ..................................... [[32mINSERT 29220[0m in 81.35s]
+[0m09:08:53  9 of 16 START sql view model final.dim_aircrafts ............................... [RUN]
+[0m09:08:53  9 of 16 OK created sql view model final.dim_aircrafts .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:08:53  10 of 16 START sql view model final.dim_airlines ............................... [RUN]
+[0m09:08:53  10 of 16 OK created sql view model final.dim_airlines .......................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:08:53  11 of 16 START sql view model final.dim_airport ................................ [RUN]
+[0m09:08:53  11 of 16 OK created sql view model final.dim_airport ........................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:08:53  12 of 16 START sql view model final.dim_customers .............................. [RUN]
+[0m09:08:53  12 of 16 OK created sql view model final.dim_customers ......................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:08:53  13 of 16 START sql view model final.dim_hotels ................................. [RUN]
+[0m09:08:53  13 of 16 OK created sql view model final.dim_hotels ............................ [[32mCREATE VIEW[0m in 0.05s]
+[0m09:08:53  14 of 16 START sql incremental model final.fact_flight_booking ................. [RUN]
+[0m09:08:54  14 of 16 OK created sql incremental model final.fact_flight_booking ............ [[32mINSERT 0 73710[0m in 0.53s]
+[0m09:08:54  15 of 16 START sql view model final.fact_hotel_booking ......................... [RUN]
+[0m09:08:54  15 of 16 OK created sql view model final.fact_hotel_booking .................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:08:54  16 of 16 START sql view model final.fact_daily_order ........................... [RUN]
+[0m09:08:54  16 of 16 OK created sql view model final.fact_daily_order ...................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:08:54  
+[0m09:08:54  Finished running 1 incremental model, 1 seed, 14 view models in 0 hours 1 minutes and 25.68 seconds (85.68s).
+[0m09:08:54  
+[0m09:08:54  [32mCompleted successfully[0m
+[0m09:08:54  
+[0m09:08:54  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=16
+
+===== DBT STDERR =====
+2026-03-18 16:08:56,691 - INFO - ===== TRANSFORM SUCCESS =====
+2026-03-18 16:08:56,691 - INFO - ===== ENDING TRANSFORM DATA =====
+2026-03-18 16:08:56,691 - INFO - [pid 4892] Worker Worker(salt=7078287259, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4892) done      Transform()
+2026-03-18 16:08:56,692 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:08:56,694 - INFO - Informed scheduler that task   Transform__99914b932b   has status   DONE
+2026-03-18 16:08:56,694 - DEBUG - Asking scheduler for work...
+2026-03-18 16:08:56,696 - DEBUG - Done
+2026-03-18 16:08:56,696 - DEBUG - There are no more tasks to run at this time
+2026-03-18 16:08:56,697 - INFO - Worker Worker(salt=7078287259, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4892) was stopped. Shutting down Keep-Alive thread
+2026-03-18 16:08:56,698 - INFO - 
+===== Luigi Execution Summary =====
+
+Scheduled 3 tasks of which:
+* 3 ran successfully:
+    - 1 Extract()
+    - 1 Load()
+    - 1 Transform()
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+2026-03-18 16:12:57,070 - INFO - ==================================STARTING EXTRACT DATA=======================================
+2026-03-18 16:12:57,250 - INFO - EXTRACT 'aircrafts' - SUCCESS.
+2026-03-18 16:12:57,262 - INFO - EXTRACT 'airlines' - SUCCESS.
+2026-03-18 16:12:57,269 - INFO - EXTRACT 'airports' - SUCCESS.
+2026-03-18 16:12:57,283 - INFO - EXTRACT 'customers' - SUCCESS.
+2026-03-18 16:12:57,383 - INFO - EXTRACT 'flight_bookings' - SUCCESS.
+2026-03-18 16:12:57,401 - INFO - EXTRACT 'hotel' - SUCCESS.
+2026-03-18 16:12:57,409 - INFO - EXTRACT 'hotel_bookings' - SUCCESS.
+2026-03-18 16:12:57,409 - INFO - Extract All Tables From Sources - SUCCESS
+2026-03-18 16:12:57,417 - INFO - ==================================ENDING EXTRACT DATA=======================================
+2026-03-18 16:12:57,421 - INFO - [pid 4977] Worker Worker(salt=8335294219, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4977) done      Extract()
+2026-03-18 16:12:57,422 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:12:57,425 - INFO - Informed scheduler that task   Extract__99914b932b   has status   DONE
+2026-03-18 16:12:57,426 - DEBUG - Asking scheduler for work...
+2026-03-18 16:12:57,428 - DEBUG - Pending tasks: 2
+2026-03-18 16:12:57,428 - INFO - [pid 4977] Worker Worker(salt=8335294219, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4977) running   Load()
+2026-03-18 16:12:57,440 - INFO - Read Load Query - SUCCESS
+2026-03-18 16:12:57,485 - INFO - Read Extracted Data - SUCCESS
+2026-03-18 16:12:57,485 - INFO - Connect to DWH - SUCCESS
+2026-03-18 16:12:57,503 - INFO - Truncate public Schema in DWH - SUCCESS
+2026-03-18 16:12:57,504 - INFO - ==================================STARTING LOAD DATA=======================================
+2026-03-18 16:12:57,514 - INFO - LOAD 'pactravel.aircrafts' - SUCCESS
+2026-03-18 16:12:57,514 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,537 - INFO - LOAD 'pactravel.airlines' - SUCCESS
+2026-03-18 16:12:57,537 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,544 - INFO - LOAD 'pactravel.airports' - SUCCESS
+2026-03-18 16:12:57,544 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,574 - INFO - LOAD 'pactravel.customers' - SUCCESS
+2026-03-18 16:12:57,574 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,876 - INFO - LOAD 'pactravel.flight_bookings' - SUCCESS
+2026-03-18 16:12:57,877 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,909 - INFO - LOAD 'pactravel.hotel' - SUCCESS
+2026-03-18 16:12:57,910 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,919 - INFO - LOAD 'pactravel.hotel_bookings' - SUCCESS
+2026-03-18 16:12:57,919 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:12:57,924 - INFO - ==================================ENDING LOAD DATA=======================================
+2026-03-18 16:12:57,924 - INFO - [pid 4977] Worker Worker(salt=8335294219, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4977) done      Load()
+2026-03-18 16:12:57,925 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:12:57,927 - INFO - Informed scheduler that task   Load__99914b932b   has status   DONE
+2026-03-18 16:12:57,928 - DEBUG - Asking scheduler for work...
+2026-03-18 16:12:57,929 - DEBUG - Pending tasks: 1
+2026-03-18 16:12:57,930 - INFO - [pid 4977] Worker Worker(salt=8335294219, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4977) running   Transform()
+2026-03-18 16:12:57,934 - INFO - ===== STARTING TRANSFORM DATA =====
+
+===== DBT STDOUT =====
+[0m09:13:09  Running with dbt=1.11.7
+[0m09:13:10  Registered adapter: postgres=1.10.0
+[0m09:13:20  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.transform.example
+[0m09:13:21  Found 15 models, 1 seed, 7 sources, 709 macros
+[0m09:13:21  
+[0m09:13:21  Concurrency: 1 threads (target='dev')
+[0m09:13:21  
+[0m09:13:26  1 of 16 START sql view model final.stg_aircrafts ............................... [RUN]
+[0m09:13:26  1 of 16 OK created sql view model final.stg_aircrafts .......................... [[32mCREATE VIEW[0m in 0.11s]
+[0m09:13:26  2 of 16 START sql view model final.stg_airlines ................................ [RUN]
+[0m09:13:26  2 of 16 OK created sql view model final.stg_airlines ........................... [[32mCREATE VIEW[0m in 0.14s]
+[0m09:13:26  3 of 16 START sql view model final.stg_airports ................................ [RUN]
+[0m09:13:26  3 of 16 OK created sql view model final.stg_airports ........................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:13:26  4 of 16 START sql view model final.stg_customers ............................... [RUN]
+[0m09:13:26  4 of 16 OK created sql view model final.stg_customers .......................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:13:26  5 of 16 START sql view model final.stg_flight_bookings ......................... [RUN]
+[0m09:13:27  5 of 16 OK created sql view model final.stg_flight_bookings .................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:13:27  6 of 16 START sql view model final.stg_hotel ................................... [RUN]
+[0m09:13:27  6 of 16 OK created sql view model final.stg_hotel .............................. [[32mCREATE VIEW[0m in 0.06s]
+[0m09:13:27  7 of 16 START sql view model final.stg_hotel_bookings .......................... [RUN]
+[0m09:13:27  7 of 16 OK created sql view model final.stg_hotel_bookings ..................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:13:27  8 of 16 START seed file final.dim_date ......................................... [RUN]
+[0m09:14:48  8 of 16 OK loaded seed file final.dim_date ..................................... [[32mINSERT 29220[0m in 80.90s]
+[0m09:14:48  9 of 16 START sql view model final.dim_aircrafts ............................... [RUN]
+[0m09:14:48  9 of 16 OK created sql view model final.dim_aircrafts .......................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:14:48  10 of 16 START sql view model final.dim_airlines ............................... [RUN]
+[0m09:14:48  10 of 16 OK created sql view model final.dim_airlines .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:14:48  11 of 16 START sql view model final.dim_airport ................................ [RUN]
+[0m09:14:48  11 of 16 OK created sql view model final.dim_airport ........................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:14:48  12 of 16 START sql view model final.dim_customers .............................. [RUN]
+[0m09:14:48  12 of 16 OK created sql view model final.dim_customers ......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:14:48  13 of 16 START sql view model final.dim_hotels ................................. [RUN]
+[0m09:14:48  13 of 16 OK created sql view model final.dim_hotels ............................ [[32mCREATE VIEW[0m in 0.05s]
+[0m09:14:48  14 of 16 START sql incremental model final.fact_flight_booking ................. [RUN]
+[0m09:14:48  14 of 16 OK created sql incremental model final.fact_flight_booking ............ [[32mINSERT 0 81900[0m in 0.44s]
+[0m09:14:48  15 of 16 START sql view model final.fact_hotel_booking ......................... [RUN]
+[0m09:14:48  15 of 16 OK created sql view model final.fact_hotel_booking .................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:14:48  16 of 16 START sql view model final.fact_daily_order ........................... [RUN]
+[0m09:14:48  16 of 16 OK created sql view model final.fact_daily_order ...................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:14:48  
+[0m09:14:48  Finished running 1 incremental model, 1 seed, 14 view models in 0 hours 1 minutes and 27.92 seconds (87.92s).
+[0m09:14:49  
+[0m09:14:49  [32mCompleted successfully[0m
+[0m09:14:49  
+[0m09:14:49  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=16
+
+===== DBT STDERR =====
+2026-03-18 16:14:50,955 - INFO - ===== TRANSFORM SUCCESS =====
+2026-03-18 16:14:50,956 - INFO - ===== ENDING TRANSFORM DATA =====
+2026-03-18 16:14:50,956 - INFO - [pid 4977] Worker Worker(salt=8335294219, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4977) done      Transform()
+2026-03-18 16:14:50,957 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:14:50,959 - INFO - Informed scheduler that task   Transform__99914b932b   has status   DONE
+2026-03-18 16:14:50,960 - DEBUG - Asking scheduler for work...
+2026-03-18 16:14:50,961 - DEBUG - Done
+2026-03-18 16:14:50,962 - DEBUG - There are no more tasks to run at this time
+2026-03-18 16:14:50,962 - INFO - Worker Worker(salt=8335294219, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=4977) was stopped. Shutting down Keep-Alive thread
+2026-03-18 16:14:50,964 - INFO - 
+===== Luigi Execution Summary =====
+
+Scheduled 3 tasks of which:
+* 3 ran successfully:
+    - 1 Extract()
+    - 1 Load()
+    - 1 Transform()
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+2026-03-18 16:16:48,178 - INFO - ==================================STARTING EXTRACT DATA=======================================
+2026-03-18 16:16:48,357 - INFO - EXTRACT 'aircrafts' - SUCCESS.
+2026-03-18 16:16:48,367 - INFO - EXTRACT 'airlines' - SUCCESS.
+2026-03-18 16:16:48,373 - INFO - EXTRACT 'airports' - SUCCESS.
+2026-03-18 16:16:48,387 - INFO - EXTRACT 'customers' - SUCCESS.
+2026-03-18 16:16:48,489 - INFO - EXTRACT 'flight_bookings' - SUCCESS.
+2026-03-18 16:16:48,507 - INFO - EXTRACT 'hotel' - SUCCESS.
+2026-03-18 16:16:48,514 - INFO - EXTRACT 'hotel_bookings' - SUCCESS.
+2026-03-18 16:16:48,514 - INFO - Extract All Tables From Sources - SUCCESS
+2026-03-18 16:16:48,525 - INFO - ==================================ENDING EXTRACT DATA=======================================
+2026-03-18 16:16:48,525 - INFO - [pid 5043] Worker Worker(salt=7079571657, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5043) done      Extract()
+2026-03-18 16:16:48,527 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:16:48,529 - INFO - Informed scheduler that task   Extract__99914b932b   has status   DONE
+2026-03-18 16:16:48,530 - DEBUG - Asking scheduler for work...
+2026-03-18 16:16:48,531 - DEBUG - Pending tasks: 2
+2026-03-18 16:16:48,532 - INFO - [pid 5043] Worker Worker(salt=7079571657, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5043) running   Load()
+2026-03-18 16:16:48,544 - INFO - Read Load Query - SUCCESS
+2026-03-18 16:16:48,589 - INFO - Read Extracted Data - SUCCESS
+2026-03-18 16:16:48,590 - INFO - Connect to DWH - SUCCESS
+2026-03-18 16:16:48,608 - INFO - Truncate public Schema in DWH - SUCCESS
+2026-03-18 16:16:48,609 - INFO - ==================================STARTING LOAD DATA=======================================
+2026-03-18 16:16:48,620 - INFO - LOAD 'pactravel.aircrafts' - SUCCESS
+2026-03-18 16:16:48,620 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:48,643 - INFO - LOAD 'pactravel.airlines' - SUCCESS
+2026-03-18 16:16:48,644 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:48,651 - INFO - LOAD 'pactravel.airports' - SUCCESS
+2026-03-18 16:16:48,651 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:48,674 - INFO - LOAD 'pactravel.customers' - SUCCESS
+2026-03-18 16:16:48,675 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:48,970 - INFO - LOAD 'pactravel.flight_bookings' - SUCCESS
+2026-03-18 16:16:48,971 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:49,001 - INFO - LOAD 'pactravel.hotel' - SUCCESS
+2026-03-18 16:16:49,002 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:49,011 - INFO - LOAD 'pactravel.hotel_bookings' - SUCCESS
+2026-03-18 16:16:49,011 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:16:49,016 - INFO - ==================================ENDING LOAD DATA=======================================
+2026-03-18 16:16:49,017 - INFO - [pid 5043] Worker Worker(salt=7079571657, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5043) done      Load()
+2026-03-18 16:16:49,017 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:16:49,020 - INFO - Informed scheduler that task   Load__99914b932b   has status   DONE
+2026-03-18 16:16:49,020 - DEBUG - Asking scheduler for work...
+2026-03-18 16:16:49,022 - DEBUG - Pending tasks: 1
+2026-03-18 16:16:49,022 - INFO - [pid 5043] Worker Worker(salt=7079571657, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5043) running   Transform()
+2026-03-18 16:16:49,026 - INFO - ===== STARTING TRANSFORM DATA =====
+
+===== DBT STDOUT =====
+[0m09:17:00  Running with dbt=1.11.7
+[0m09:17:00  Registered adapter: postgres=1.10.0
+[0m09:17:14  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.transform.example
+[0m09:17:14  Found 15 models, 1 seed, 7 sources, 709 macros
+[0m09:17:14  
+[0m09:17:14  Concurrency: 1 threads (target='dev')
+[0m09:17:14  
+[0m09:17:17  1 of 16 START sql view model final.stg_aircrafts ............................... [RUN]
+[0m09:17:17  1 of 16 OK created sql view model final.stg_aircrafts .......................... [[32mCREATE VIEW[0m in 0.11s]
+[0m09:17:17  2 of 16 START sql view model final.stg_airlines ................................ [RUN]
+[0m09:17:17  2 of 16 OK created sql view model final.stg_airlines ........................... [[32mCREATE VIEW[0m in 0.11s]
+[0m09:17:17  3 of 16 START sql view model final.stg_airports ................................ [RUN]
+[0m09:17:17  3 of 16 OK created sql view model final.stg_airports ........................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:17:17  4 of 16 START sql view model final.stg_customers ............................... [RUN]
+[0m09:17:17  4 of 16 OK created sql view model final.stg_customers .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:17:17  5 of 16 START sql view model final.stg_flight_bookings ......................... [RUN]
+[0m09:17:17  5 of 16 OK created sql view model final.stg_flight_bookings .................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:17:17  6 of 16 START sql view model final.stg_hotel ................................... [RUN]
+[0m09:17:17  6 of 16 OK created sql view model final.stg_hotel .............................. [[32mCREATE VIEW[0m in 0.06s]
+[0m09:17:17  7 of 16 START sql view model final.stg_hotel_bookings .......................... [RUN]
+[0m09:17:17  7 of 16 OK created sql view model final.stg_hotel_bookings ..................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:17:17  8 of 16 START seed file final.dim_date ......................................... [RUN]
+[0m09:18:36  8 of 16 OK loaded seed file final.dim_date ..................................... [[32mINSERT 29220[0m in 79.08s]
+[0m09:18:36  9 of 16 START sql view model final.dim_aircrafts ............................... [RUN]
+[0m09:18:37  9 of 16 OK created sql view model final.dim_aircrafts .......................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:18:37  10 of 16 START sql view model final.dim_airlines ............................... [RUN]
+[0m09:18:37  10 of 16 OK created sql view model final.dim_airlines .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:18:37  11 of 16 START sql view model final.dim_airport ................................ [RUN]
+[0m09:18:37  11 of 16 OK created sql view model final.dim_airport ........................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:18:37  12 of 16 START sql view model final.dim_customers .............................. [RUN]
+[0m09:18:37  12 of 16 OK created sql view model final.dim_customers ......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:18:37  13 of 16 START sql view model final.dim_hotels ................................. [RUN]
+[0m09:18:37  13 of 16 OK created sql view model final.dim_hotels ............................ [[32mCREATE VIEW[0m in 0.05s]
+[0m09:18:37  14 of 16 START sql incremental model final.fact_flight_booking ................. [RUN]
+[0m09:18:37  14 of 16 OK created sql incremental model final.fact_flight_booking ............ [[32mINSERT 0 90090[0m in 0.60s]
+[0m09:18:37  15 of 16 START sql view model final.fact_hotel_booking ......................... [RUN]
+[0m09:18:37  15 of 16 OK created sql view model final.fact_hotel_booking .................... [[32mCREATE VIEW[0m in 0.07s]
+[0m09:18:37  16 of 16 START sql view model final.fact_daily_order ........................... [RUN]
+[0m09:18:38  16 of 16 OK created sql view model final.fact_daily_order ...................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:18:38  
+[0m09:18:38  Finished running 1 incremental model, 1 seed, 14 view models in 0 hours 1 minutes and 23.25 seconds (83.25s).
+[0m09:18:38  
+[0m09:18:38  [32mCompleted successfully[0m
+[0m09:18:38  
+[0m09:18:38  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=16
+
+===== DBT STDERR =====
+2026-03-18 16:18:40,294 - INFO - ===== TRANSFORM SUCCESS =====
+2026-03-18 16:18:40,295 - INFO - ===== ENDING TRANSFORM DATA =====
+2026-03-18 16:18:40,295 - INFO - [pid 5043] Worker Worker(salt=7079571657, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5043) done      Transform()
+2026-03-18 16:18:40,295 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:18:40,298 - INFO - Informed scheduler that task   Transform__99914b932b   has status   DONE
+2026-03-18 16:18:40,298 - DEBUG - Asking scheduler for work...
+2026-03-18 16:18:40,300 - DEBUG - Done
+2026-03-18 16:18:40,300 - DEBUG - There are no more tasks to run at this time
+2026-03-18 16:18:40,300 - INFO - Worker Worker(salt=7079571657, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5043) was stopped. Shutting down Keep-Alive thread
+2026-03-18 16:18:40,302 - INFO - 
+===== Luigi Execution Summary =====
+
+Scheduled 3 tasks of which:
+* 3 ran successfully:
+    - 1 Extract()
+    - 1 Load()
+    - 1 Transform()
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+
+2026-03-18 16:21:56,486 - INFO - ==================================STARTING EXTRACT DATA=======================================
+2026-03-18 16:21:56,668 - INFO - EXTRACT 'aircrafts' - SUCCESS.
+2026-03-18 16:21:56,680 - INFO - EXTRACT 'airlines' - SUCCESS.
+2026-03-18 16:21:56,688 - INFO - EXTRACT 'airports' - SUCCESS.
+2026-03-18 16:21:56,704 - INFO - EXTRACT 'customers' - SUCCESS.
+2026-03-18 16:21:56,819 - INFO - EXTRACT 'flight_bookings' - SUCCESS.
+2026-03-18 16:21:56,839 - INFO - EXTRACT 'hotel' - SUCCESS.
+2026-03-18 16:21:56,847 - INFO - EXTRACT 'hotel_bookings' - SUCCESS.
+2026-03-18 16:21:56,847 - INFO - Extract All Tables From Sources - SUCCESS
+2026-03-18 16:21:56,857 - INFO - ==================================ENDING EXTRACT DATA=======================================
+2026-03-18 16:21:56,857 - INFO - [pid 5304] Worker Worker(salt=1808647332, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5304) done      Extract()
+2026-03-18 16:21:56,858 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:21:56,860 - INFO - Informed scheduler that task   Extract__99914b932b   has status   DONE
+2026-03-18 16:21:56,861 - DEBUG - Asking scheduler for work...
+2026-03-18 16:21:56,863 - DEBUG - Pending tasks: 2
+2026-03-18 16:21:56,863 - INFO - [pid 5304] Worker Worker(salt=1808647332, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5304) running   Load()
+2026-03-18 16:21:56,877 - INFO - Read Load Query - SUCCESS
+2026-03-18 16:21:56,934 - INFO - Read Extracted Data - SUCCESS
+2026-03-18 16:21:56,935 - INFO - Connect to DWH - SUCCESS
+2026-03-18 16:21:56,956 - INFO - Truncate public Schema in DWH - SUCCESS
+2026-03-18 16:21:56,956 - INFO - ==================================STARTING LOAD DATA=======================================
+2026-03-18 16:21:56,968 - INFO - LOAD 'pactravel.aircrafts' - SUCCESS
+2026-03-18 16:21:56,968 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:56,995 - INFO - LOAD 'pactravel.airlines' - SUCCESS
+2026-03-18 16:21:56,995 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:57,002 - INFO - LOAD 'pactravel.airports' - SUCCESS
+2026-03-18 16:21:57,003 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:57,028 - INFO - LOAD 'pactravel.customers' - SUCCESS
+2026-03-18 16:21:57,028 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:57,366 - INFO - LOAD 'pactravel.flight_bookings' - SUCCESS
+2026-03-18 16:21:57,366 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:57,404 - INFO - LOAD 'pactravel.hotel' - SUCCESS
+2026-03-18 16:21:57,404 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:57,415 - INFO - LOAD 'pactravel.hotel_bookings' - SUCCESS
+2026-03-18 16:21:57,416 - INFO - LOAD All Tables To DWH-public - SUCCESS
+2026-03-18 16:21:57,421 - INFO - ==================================ENDING LOAD DATA=======================================
+2026-03-18 16:21:57,422 - INFO - [pid 5304] Worker Worker(salt=1808647332, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5304) done      Load()
+2026-03-18 16:21:57,423 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:21:57,426 - INFO - Informed scheduler that task   Load__99914b932b   has status   DONE
+2026-03-18 16:21:57,427 - DEBUG - Asking scheduler for work...
+2026-03-18 16:21:57,429 - DEBUG - Pending tasks: 1
+2026-03-18 16:21:57,430 - INFO - [pid 5304] Worker Worker(salt=1808647332, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5304) running   Transform()
+2026-03-18 16:21:57,434 - INFO - ===== STARTING TRANSFORM DATA =====
+
+===== DBT STDOUT =====
+[0m09:22:12  Running with dbt=1.11.7
+[0m09:22:13  Registered adapter: postgres=1.10.0
+[0m09:22:24  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.transform.example
+[0m09:22:24  Found 15 models, 1 seed, 7 sources, 709 macros
+[0m09:22:24  
+[0m09:22:24  Concurrency: 1 threads (target='dev')
+[0m09:22:24  
+[0m09:22:27  1 of 16 START sql view model final.stg_aircrafts ............................... [RUN]
+[0m09:22:27  1 of 16 OK created sql view model final.stg_aircrafts .......................... [[32mCREATE VIEW[0m in 0.11s]
+[0m09:22:27  2 of 16 START sql view model final.stg_airlines ................................ [RUN]
+[0m09:22:27  2 of 16 OK created sql view model final.stg_airlines ........................... [[32mCREATE VIEW[0m in 0.12s]
+[0m09:22:27  3 of 16 START sql view model final.stg_airports ................................ [RUN]
+[0m09:22:27  3 of 16 OK created sql view model final.stg_airports ........................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:22:27  4 of 16 START sql view model final.stg_customers ............................... [RUN]
+[0m09:22:27  4 of 16 OK created sql view model final.stg_customers .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:22:27  5 of 16 START sql view model final.stg_flight_bookings ......................... [RUN]
+[0m09:22:27  5 of 16 OK created sql view model final.stg_flight_bookings .................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:22:27  6 of 16 START sql view model final.stg_hotel ................................... [RUN]
+[0m09:22:27  6 of 16 OK created sql view model final.stg_hotel .............................. [[32mCREATE VIEW[0m in 0.06s]
+[0m09:22:27  7 of 16 START sql view model final.stg_hotel_bookings .......................... [RUN]
+[0m09:22:27  7 of 16 OK created sql view model final.stg_hotel_bookings ..................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:22:27  8 of 16 START seed file final.dim_date ......................................... [RUN]
+[0m09:23:50  8 of 16 OK loaded seed file final.dim_date ..................................... [[32mINSERT 29220[0m in 82.26s]
+[0m09:23:50  9 of 16 START sql view model final.dim_aircrafts ............................... [RUN]
+[0m09:23:50  9 of 16 OK created sql view model final.dim_aircrafts .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:23:50  10 of 16 START sql view model final.dim_airlines ............................... [RUN]
+[0m09:23:50  10 of 16 OK created sql view model final.dim_airlines .......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:23:50  11 of 16 START sql view model final.dim_airport ................................ [RUN]
+[0m09:23:50  11 of 16 OK created sql view model final.dim_airport ........................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:23:50  12 of 16 START sql view model final.dim_customers .............................. [RUN]
+[0m09:23:50  12 of 16 OK created sql view model final.dim_customers ......................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:23:50  13 of 16 START sql view model final.dim_hotels ................................. [RUN]
+[0m09:23:50  13 of 16 OK created sql view model final.dim_hotels ............................ [[32mCREATE VIEW[0m in 0.05s]
+[0m09:23:50  14 of 16 START sql incremental model final.fact_flight_booking ................. [RUN]
+[0m09:23:50  14 of 16 OK created sql incremental model final.fact_flight_booking ............ [[32mINSERT 0 98280[0m in 0.48s]
+[0m09:23:50  15 of 16 START sql view model final.fact_hotel_booking ......................... [RUN]
+[0m09:23:50  15 of 16 OK created sql view model final.fact_hotel_booking .................... [[32mCREATE VIEW[0m in 0.06s]
+[0m09:23:50  16 of 16 START sql view model final.fact_daily_order ........................... [RUN]
+[0m09:23:51  16 of 16 OK created sql view model final.fact_daily_order ...................... [[32mCREATE VIEW[0m in 0.05s]
+[0m09:23:51  
+[0m09:23:51  Finished running 1 incremental model, 1 seed, 14 view models in 0 hours 1 minutes and 26.28 seconds (86.28s).
+[0m09:23:51  
+[0m09:23:51  [32mCompleted successfully[0m
+[0m09:23:51  
+[0m09:23:51  Done. PASS=16 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=16
+
+===== DBT STDERR =====
+2026-03-18 16:23:53,403 - INFO - ===== TRANSFORM SUCCESS =====
+2026-03-18 16:23:53,404 - INFO - ===== ENDING TRANSFORM DATA =====
+2026-03-18 16:23:53,404 - INFO - [pid 5304] Worker Worker(salt=1808647332, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5304) done      Transform()
+2026-03-18 16:23:53,405 - DEBUG - 1 running tasks, waiting for next task to finish
+2026-03-18 16:23:53,407 - INFO - Informed scheduler that task   Transform__99914b932b   has status   DONE
+2026-03-18 16:23:53,408 - DEBUG - Asking scheduler for work...
+2026-03-18 16:23:53,409 - DEBUG - Done
+2026-03-18 16:23:53,410 - DEBUG - There are no more tasks to run at this time
+2026-03-18 16:23:53,410 - INFO - Worker Worker(salt=1808647332, workers=1, host=LAPTOP-R861GLE9, username=fachri34, pid=5304) was stopped. Shutting down Keep-Alive thread
+2026-03-18 16:23:53,411 - INFO - 
+===== Luigi Execution Summary =====
+
+Scheduled 3 tasks of which:
+* 3 ran successfully:
+    - 1 Extract()
+    - 1 Load()
+    - 1 Transform()
+
+This progress looks :) because there were no failed tasks or missing dependencies
+
+===== Luigi Execution Summary =====
+

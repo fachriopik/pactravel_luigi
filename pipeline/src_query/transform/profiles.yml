@@ -1,0 +1,12 @@
+transform:
+  outputs:
+    dev:
+      dbname: pactravel-dwh
+      host: localhost
+      pass: mypassword
+      port: 5438
+      schema: final
+      threads: 1
+      type: postgres
+      user: postgres
+  target: dev
